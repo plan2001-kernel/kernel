@@ -6,41 +6,15 @@ POSIX, Plan 9 or historical ABI compatibility obligation and no fixed syscall
 count. See [kernel interface](KERNEL-INTERFACE.md) for proposed mechanisms and
 current ABI status.
 
-## ObjectSpace and authority (target)
+## Native storage and hierarchy (target)
 
-The [ObjectSpace architecture](OBJECTSPACE.md) supersedes the
-OwnerID-equality-only permission model from 11 November 2026.
-An ObjectSpace is a **first-class kernel object** containing labeled,
-typed, rights-bearing bindings to any object, including other ObjectSpaces.
-It is an independent directed multigraph, not a directory, storage
-partition, Pgrp group or process tree. Multiple labels, aliases and cycles
-are valid. A user-space interface may project the graph as a directory,
-project, container, module or room. There is no mandatory root/CWD/path/parent.
+The storage architecture on this experiment branch is the [native hierarchical OID=LBA filesystem](OBJECT-STORAGE.md), not GE/O, GEFS or a durable graph projected as files. The hierarchy is a first-class storage mechanism: root, directories, name-to-OID entries and native file operations. Start from the device's linear logical block address space, inline small files in their first metadata block, use direct mappings/extents for larger and sparse files, and track allocation with a bitmap. Additional abstraction must be justified by measurements. Preserve stable live OIDs, explicit authority, and crash-consistent publication. No B-tree or embedded database is required by default.
 
-Object identity is separate from authority. A Handle is a process-local
-generation-checked capability; a BindingID identifies one relation; its
-rights cannot exceed the source capability. A label or raw OID cannot mint
-rights. OwnerID remains immutable provenance/lifecycle responsibility and
-a trusted policy input for issuing initial capabilities, NOT a general
-bypass for a process with the same name. The legacy equality gates have
-been removed from current GE/O, region, device and process providers.
-Their authorization now uses capability admission, GE/O Ohand scope,
-trusted bootstrap gates and provider-specific safety checks.
+## Runtime ObjectSpace and authority (target)
 
-The implemented ObjectSpace runtime uses the native object ABI (version 3;
-`OBJBIND` is reserved, and binding is invoked with `OBJINVOKE`). Processes
-can hold and explicitly delegate ObjectSpace-root Handles, but there is no
-mandatory default ObjectSpace root field in `ExecutionContext` yet. GE/O
-persistence gives each durable ObjectSpace its own OID. Trusted boot can
-select one durable project with `plan9.ini obootgraph=<OID>` and install its
-Handle in the bootstrap process; other processes receive roots only through
-explicit delegation.
-Persistent graph garbage collection, full cross-volume references and
-physical-hardware verification remain unfinished.
-GE/O v2 has one flat OID allocator and publication domain per volume;
-there is no SpaceID bucket or implicit storage hierarchy. No prior ABI, on-disk-format or Unix/Plan 9 compatibility
-is required. All phases and limitations are defined in
-[ObjectSpace](OBJECTSPACE.md).
+[ObjectSpace](OBJECTSPACE.md) remains an independent **volatile runtime** capability multigraph for arbitrary resources. Its labels, aliases and cycles are not filesystem directory semantics. Native directory objects and explicit root capabilities provide the hierarchical namespace. Persistent graph/GE/O project providers are migration targets, not a second storage mechanism.
+
+Identity is distinct from authority. A Handle is process-local, generation-checked and attenuable; a raw OID, label or OwnerID cannot grant access. Preserve explicit revocation, provider safety checks, trusted bootstrap and immutable provenance. Filesystem directory and file Handles must enforce the same authority principles. Process ancestry never grants rights. The exact filesystem ABI is not yet fixed.
 
 ## Independent processes and object roots
 
@@ -118,13 +92,13 @@ features have shipped:
 | C4 | stdin/stdout/stderr belong to a process session. | Three capability regions, no shared direct framebuffer. |
 | C5 | Switching sessions does not change ownership, rights or process lifetime. | Kernel focus/view state only. |
 | C6 | Kernel diagnostics survive user REPL failure. | Kernel kmesg remains distinct. |
-| C7 | A recovery console needs neither GE/O nor a network stack. | Later: UART/L2 recovery and independent boot recovery. |
+| C7 | A recovery console needs neither persistent storage nor a network stack. | Later: UART/L2 recovery and independent boot recovery. |
 | C8 | Remote commands require authorization and authentication. | Later: no remote console implemented. |
 | C9 | Panic path cannot allocate memory or depend on userspace. | Later: interactive panic console; basic panic output retained. |
 | C10 | Missing or broken physical console does not stop the kernel. | Kernel does not require successful PS/2 claim; fallback transport later. |
 
 This phase does not implement Ethernet L2 console, UART recovery, interactive
-panic-mode input, remote console, multi-volume GE/O, or network loading.
+panic-mode input, remote console, multi-volume storage, or network loading.
 Do not claim those future invariants are verified by the QEMU session test.
 
 ## CURRENT IMPLEMENTATION
@@ -136,7 +110,7 @@ process completion model, device ring protocols and their documented
 limitations. This document keeps the target architecture and the maturity
 summary below rather than maintaining a second copy.
 
-AMD64 has a functional full-system path with GE/O, MicroPython and device
+**Inherited baseline, not the new target:** AMD64 has a functional full-system path with GE/O, MicroPython and device
 providers. It implements immutable process/object `OwnerID`, trusted
 boot/installation program registration, capability-controlled object access,
 registered-program launch under the program's owner, and explicitly shared data
@@ -153,8 +127,7 @@ Source and tests govern exact current behavior.
 ## Completed six-stage implementation roadmap (historical)
 
 The phases below record the historical implementation; the current
-ObjectSpace migration roadmap is in OBJECTSPACE.md. Code migration requires a
-separate, explicitly scoped implementation task.
+storage migration is governed by issue #84 and OBJECT-STORAGE.md. The new filesystem is not yet implemented. Code migration proceeds in bounded, tested steps.
 
 
 Every phase PR records **Added, Deleted, Tests actually run, NOT RUN, and

@@ -1,5 +1,7 @@
 # AMD64 UEFI physical-hardware boot: three REPLs and the kernel prompt
 
+> **Experiment branch, issue #84:** The implementation described below is the inherited GE/O-era baseline, not the new filesystem target. Its storage-dependent mechanisms must be removed or migrated as the native hierarchical filesystem is integrated. See [the new architecture](OBJECT-STORAGE.md). Historical reference: [baseline revision](https://github.com/plan2001-kernel/kernel/blob/c7935b85fb9bd26d5d029fdf5abced8ad060ec31/docs/HARDWARE-BOOT.md). Do not extend or deploy the legacy storage path on this branch.
+
 This guide installs and verifies the AMD64 Plan2001-O kernel, its UEFI loader,
 and an optional boot-process manifest on a real machine. The target result is
 three independent MicroPython `-R` REPL sessions plus the kernel-owned

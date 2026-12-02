@@ -2,24 +2,16 @@
 
 ## Target architecture and mandatory deletion
 
-Read [the authoritative target architecture](docs/ARCHITECTURE.md) first.
-**Target:** [docs/OBJECTSPACE.md](docs/OBJECTSPACE.md). ObjectSpace is an
-independent named capability graph with explicit attenuation, local labels,
-BindingIDs, multiple roots and arbitrary object targets. There is no native
-directory or process parent tree. OwnerID is immutable provenance, NEVER
-ambient access authority. GE/O, region/device and process providers use
-revocable attenuated Handle rights; owner equality checks were removed in
-the capability-authority phase. Bootstrap permission, GE/O scope and
-Kowner integrity, device exclusivity and page protections remain explicit
-security conditions. Never reintroduce owner-equality authorization.
-No historical disk or syscall compatibility is required.
+This branch is the OID=LBA filesystem experiment (issue #84). Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) and [OBJECT-STORAGE.md](docs/OBJECT-STORAGE.md) first. Native persistent hierarchy, not GE/O or a projected durable graph, is the target. Remove GE/O/GEFS, persistent graph filesystem adapters and obsolete ABI/tools/tests/docs as replacements land. A working inherited baseline may remain during bounded migration, but no permanent dual backend or compatibility mode is permitted.
+
+Runtime ObjectSpace remains a separate volatile capability graph. Preserve immutable OwnerID provenance, explicit attenuated/revocable Handle rights, independent processes, provider safety and device isolation. Knowing an OID, pathname or owner is not authority. No historical disk or syscall compatibility is required.
 
 **Do not redesign IPC.** The current memory-publication regions, one RW
 publisher, RO observers and WAIT/WAKE are retained. Data received through
 that mechanism belongs to the recipient as a data value; the original
 publisher-owned object is unchanged. Do not introduce generic kernel
 message queues, send/receive system calls, FIFO, Pipe, copy transport
-or new user programs as part of this ownership-documentation change.
+or new user programs as part of this storage experiment.
 Current capability ABI, generic revocation and cross-owner delegation are
 implemented. Do not treat the historical OwnerID-only phase as a constraint.
 
@@ -42,36 +34,12 @@ AMD64 or claim that ARM64 userspace and drivers already work.
 
 ## Scope
 
-- Persistent identity: GE/O `(VolumeID, OID)`, with one flat OID domain
-  per volume. There is no SpaceID or native hierarchical filesystem namespace. Runtime objects, owner identities and stored occurrences
-  are different concepts.
-- Native ObjectSpace is a first-class kernel object, independent of Pgrp.
-  Each binding has a label, stable BindingID, target and attenuated rights.
-- GE/O volume handles authorize flat OID operations; ObjectSpace graph
-  capabilities authorize graph relations and are separate from the store.
-  No named GE/O storage subspace or implicit `init` selector exists.
-  Persistent ObjectSpaces use atomic GE/O publication and scoped capability
-  reconstruction; see docs/PROJECT-NAMESPACES.md.
-- Pgrp/OContext process-root handling was replaced by explicit ObjectSpace
-  capabilities. OwnerID equality access gates have already been removed. Do not
-  reintroduce them or add compatibility wrappers.
-- Never implement or restore kernel hashtag/tag semantics: no `#`-tag
-  validation, tag-name objects, tag-specific indexes or tag query parsers.
-  Application-specific tags and query languages belong in userspace. An OID
-  or set membership never grants authority. Do not preserve legacy GE R1
-  hashtag metadata for compatibility: experimental volumes may be reamed
-  and objects reimported.
-- Object operations belong to owned resources with object semantics.
-  Direct scalar syscalls are allowed. **There is no fixed syscall-count goal.**
-- Keep low-level device mechanisms. Ethernet receive and console sessions
-  currently use capability regions with WAIT/WAKE; USB control has distinct
-  synchronous completion. Do not introduce another universal kernel message
-  queue, FIFO or Pipe.
-- MicroPython is the current userspace proof of concept. Do not add larger
-  userspace products, protocol stacks, or compatibility requirements without
-  an explicit request.
-- Do not restore obsolete path, Plan 9 Chan/fid/qid, /dev, 9P, or protocol-
-  specific kernel syscall abstractions to satisfy removed experiments.
+- Persistent storage: native hierarchy with volume-scoped OID equal to the first block LBA, inline small files, direct/extent mapping, sparse support, bitmap and explicit recovery. Start with disposable disk-image tests; never format real or legacy media.
+- Native directory operations and authorized root traversal are explicitly required. Do not interpret older prohibitions on paths or directories as constraints on this experiment. POSIX adapters may remain in userland; no unrelated Unix or Plan 9 syscall emulation is required.
+- ObjectSpace runtime graph, explicit capability attenuation and revocation, OwnerID provenance, region IPC/WAIT/WAKE, process independence and device/console safety remain native. No new generic IPC transport, kernel tag/query language or unrelated product.
+- First milestone: standalone C core, deterministic tests and Actions; inventory dependencies and report deletion/migration plan. Keep builds working. Then migrate boot, loaders, MicroPython and userland, and physically delete replaced storage paths.
+- Do not install missing dependencies without owner approval. Do not touch production or main; commit only to the experiment branch or a review branch based on it. No merge to main without explicit authorization.
+- Measure before adding indexes, layers or optimizations. Document untested behavior and distinguish image-backed tests from native NVMe evidence.
 
 ## Local-only work records (mandatory)
 
@@ -98,7 +66,7 @@ but their per-run logs and reports remain local.
 
 ## Working method
 
-Use the GitHub repository `plan2001-kernel/kernel` as canonical source.
+Use the GitHub repository `plan2001-kernel/kernel` as canonical source; work on `experiment/lba-oid-fs` for issue #84.
 There is no mandatory development host, source mirror, external MCP server,
 or agent scheduler. Use the current source and only relevant documentation:
 [architecture](docs/ARCHITECTURE.md),

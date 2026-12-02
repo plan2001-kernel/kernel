@@ -4,25 +4,11 @@
   <img src="assets/plan2001-o-mascot.svg" alt="Plan 2001-kernel mascot: a rabbit playing the banjo" width="280">
 </p>
 
-Plan 2001-kernel is an **experimental object-oriented operating-system
-kernel** under development for AMD64 and ARM64. Persistent GE/O storage
-uses one flat OID identity per GE/O volume, without a native hierarchical
-filesystem or SpaceID storage buckets.
-The [target architecture](docs/ARCHITECTURE.md) separates each object's
-immutable `OwnerID` provenance from its access authority. Registered
-programs run under a trusted program identity, but neither matching OwnerID
-nor knowing an object identifier grants permissions. Access follows explicit,
-revocable and attenuable capability Handles. Delegation across OwnerIDs is
-supported for GE/O, processes, regions and device sessions, with boot
-authorization, object-scope checks, immutable Kowner records and provider
-safety conditions enforced separately. Existing region-based IPC uses a
-single writable publisher, read-only observers and WAIT/WAKE. Volatile
-ObjectSpace is an implemented capability multigraph. Durable project
-ObjectSpaces use individual framed GE/O records, transactional binding
-changes and an optional trusted `obootgraph=<OID>` boot-root Handle.
-A mandatory `ExecutionContext` root, cross-volume durable bindings, graph
-garbage collection and physical-hardware validation remain unfinished.
-MicroPython is the userspace proof of concept.
+Plan 2001-kernel is an experimental AMD64/ARM64 operating-system kernel. This branch investigates a native hierarchical filesystem with **OID = first LBA** ([issue #84](https://github.com/plan2001-kernel/kernel/issues/84)). The new target replaces GE/O, GEFS and the persistent ObjectSpace-backed file projection rather than layering another abstraction over them.
+
+Native directories contain name-to-OID entries. Small file content shares the first metadata block; large and sparse files use direct mapping/extents. Bitmap allocation, explicit durability and measurement-driven simplicity are central. Runtime ObjectSpace capabilities, immutable OwnerID provenance, independent processes, region IPC and device/console mechanisms remain independent of persistence. Read the [target architecture](docs/ARCHITECTURE.md) and [filesystem design](docs/OBJECT-STORAGE.md).
+
+**Implementation status:** the inherited GE/O path still exists pending migration. The new filesystem is not yet implemented; no deployment or on-disk compatibility is promised.
 
 The current **AMD64** kernel has a working full-system path, including GE/O
 and MicroPython. The **ARM64** implementation has an early UEFI/QEMU boot
@@ -41,7 +27,7 @@ holds historical issues, pull requests and CI evidence.
 
 ## Build and test
 
-For the current AMD64 implementation (requires suitable GCC/binutils and
+For the inherited AMD64 baseline (GE/O; not a new filesystem test) (requires suitable GCC/binutils and
 Clang/LLD toolchains):
 
 ```sh
@@ -66,12 +52,12 @@ early-boot PASS is not a claim of physical-hardware validation.
 ## Current documentation
 
 - [Architecture and architecture maturity](docs/ARCHITECTURE.md)
-- [GE/O persistent object storage](docs/OBJECT-STORAGE.md)
+- [Native hierarchical LBA/OID filesystem](docs/OBJECT-STORAGE.md)
 - [ObjectSpace semantics and implementation status](docs/OBJECTSPACE.md)
-- [Durable project namespaces](docs/PROJECT-NAMESPACES.md)
-- [Portable object framing](docs/OBJECT-TAIL.md)
+- [Project namespace migration](docs/PROJECT-NAMESPACES.md)
+- [Legacy portable object framing](docs/OBJECT-TAIL.md)
 - [Kernel interface: target and current status](docs/KERNEL-INTERFACE.md)
-- [AMD64 UEFI hardware boot, manifest and rollback guide](docs/HARDWARE-BOOT.md)
+- [Legacy AMD64 UEFI hardware boot, manifest and rollback guide](docs/HARDWARE-BOOT.md)
 - [Development workflow](docs/DEVELOPMENT-WORKFLOW.md)
 - [Olio ja objekti: tietoteoreettinen manifesti (suomeksi)](docs/OLIO-OBJEKTI-MANIFESTI.md)
 

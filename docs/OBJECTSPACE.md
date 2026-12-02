@@ -1,14 +1,11 @@
 # ObjectSpace: native capability graph
 
-**Target architecture**, November 2026. The implemented core graph runtime
-is a proof of concept, and GE/O persistence is an experimental durable project layer;
-neither is the completed kernel migration.
-No historical object ABI, disk format, Unix or Plan 9 compatibility is required.
+**Target on the LBA/OID experiment branch:** ObjectSpace is a volatile runtime capability graph, not the persistent filesystem. Native directories are defined by [OBJECT-STORAGE.md](OBJECT-STORAGE.md). The inherited durable graph implementation is being removed (issue #84). No old ABI or disk compatibility is required.
 
 ## Normative concepts
 
 - `ObjectID`: identity only. Volatile ID = `(incarnation, scope, oid)`.
-  Durable GE/O ID = `(VolumeUUID, OID)` (flat v2 volume).
+  Persistent file identity is separate: volume-scoped first-block LBA plus lifetime/generation validation.
 - `OwnerID`: immutable provenance and object lifecycle responsibility.
   Trusted boot may use it to issue initial capabilities; knowing the owner
   is not itself an all-access token.
@@ -20,8 +17,7 @@ No historical object ABI, disk format, Unix or Plan 9 compatibility is required.
 - `Binding`: stable BindingID, local label, target identity/reference,
   rights ceiling, relation type, flags and generation.
 - `Context`: explicitly delegated roots/capabilities used by one execution
-  context. No kernel current working directory, root directory, pathname,
-  single parent or mandatory process parent/child tree exists.
+  context. Runtime ObjectSpace has no mandatory parent tree; filesystem root and directory capabilities are separate.
 
 Graph semantics:
 
@@ -35,8 +31,7 @@ Labels are opaque local strings, never a pathname. Space membership does
 not confer ownership. Unbind removes the relation, not the object's
 identity or another already opened capability. `contains`, `names`,
 `uses` and `imports` are metadata: arbitrary semantics belong to
-user space. A directory, project, room, container or module is a view of
-reachable graph nodes, not a distinct kernel object type.
+user space. Runtime graph views may represent projects, containers or modules. Native filesystem directories are distinct storage objects with unique names and hierarchical traversal.
 
 ## Authorization
 
@@ -128,56 +123,13 @@ p.space_unbind(root, a)
 # reader retains its capability: unlink is not revoke.
 ```
 
-## Durable projects
+## Persistent storage migration
 
-[Durable project namespaces](PROJECT-NAMESPACES.md) define persistent
-ObjectSpaces, their own GE/O identities, transactional binding changes,
-scoped project delegation and userspace union/intersection views. The former
-whole-graph node-index snapshot format and save/load API have been removed.
+The native hierarchical filesystem replaces the old durable ObjectSpace project provider. Do not implement persistent filesystem traversal as graph traversal or retain duplicate durable graph storage. Runtime graphs can refer to authorized filesystem Handles without controlling storage layout. Explicitly delegated directory roots, not graph persistence, form filesystem authority boundaries.
 
-## Execution, IPC and user-space projection (target)
+## Execution and IPC
 
-ExecutionContext will reference explicit ObjectSpace roots plus CPU,
-address space, scheduler and IPC/device capabilities. Independent process
-launch does not imply lifecycle ownership. Chroot-like isolation and
-containers consist of restricted capability roots, not filtered paths.
-A userspace PVD may display nested unions and multiple parents; cycle
-detection, display names, filtering, sorting and navigation belong there.
-No generic FIFO, message queue, Plan 9 9P, path, mount, CWD or TCP stack
-is introduced. Existing one-writer/RO-observer region IPC remains.
-
-## Required migration stages
-
-1. **Volatile graph PoC (implemented foundation):** kernel ObjectSpace ops,
-   MicroPython wrappers, aliases, multiple labels, nested spaces, cycles,
-   rights, stale handling and epoch-based enumeration. QEMU/contract fixtures
-   exist in `tools/host/objectspace/`; run them for each release revision.
-2. **Capability security:** generic Handle derivation, process delegation,
-   selective subtree revocation and explicit OwnerID-independent authorization
-   are implemented for the current providers. GE/O Ohand scope/rights and
-   Kowner record integrity remain enforced. Cross-owner GE/O reads and writes,
-   read-only attenuation, process control and region-writer publication are
-   covered by the native QEMU/OVMF fixture `owner-authority.py`. Hardware
-   permissions, concurrent revocation fault injection and durable grants are
-   not yet proven.
-3. **Execution roots (partial):** bootstrap can install a selected durable
-   root Handle, and descendants can receive explicit delegated roots. A
-   mandatory `ExecutionContext` root field and complete removal of legacy
-   Pgrp/OContext namespace lifecycle are not implemented. Do not introduce
-   obsolete compatibility shims.
-4. **Persistence (implemented foundation):** `ObjOpenProject` and
-   `ObjOpProject` provide per-OID durable ObjectSpaces, atomic binding/file
-   updates and trusted `obootgraph` restoration. The earlier whole-graph
-   save/load format and transitional Ospace/SpaceID API are removed.
-   Cross-volume durable edges, garbage collection and broader recovery/race
-   certification remain outstanding.
-5. **User view and hardening:** PVD, directory/project/container projections,
-   multi-parent navigation, quotas, graph GC or specified lifetime semantics,
-   recovery/race/fuzz tests, AMD64 physical hardware tests.
-
-A phase is not PASS merely because code was committed. Report actual
-build, QEMU, recovery and hardware evidence; mark anything not executed
-**NOT RUN**. No stale phase can declare the complete ObjectSpace target.
+Keep independent processes, capability lineage, region publication, WAIT/WAKE, and provider safety. No new IPC transport is required. The earlier GE/O-specific migration stages are historical and superseded by issue #84. Baseline implementation evidence below describes inherited code only, not the new filesystem.
 
 ## Capability lineage phase: current status
 

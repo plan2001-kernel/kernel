@@ -2,7 +2,7 @@
 
 A small Unix-like userspace built on the experimental [Plan2001 kernel](../README.md).
 
-**Status:** AMD64 has a reduced, genuine BusyBox 1.36.1 **ash** statically linked with upstream Newlib 4.6.0 and native Plan2001 POSIX adapters. An F5 supervisor can start ash with keyboard/VGA, a persistent ObjectSpace-backed Unix file view shared with MicroPython, redirection and forked pipes. The native userland also implements bounded fork/exec/wait, descriptor inheritance and asynchronous signals through capability-based kernel primitives. A separate three-applet BusyBox target and a legacy F5 builtin-shell fixture remain regression tests. The reduced native multicall contains the configured applets; this is not a full POSIX distribution. The required native alarm startup fix (kernel PR #64) is merged into kernel `main`.
+**Inherited baseline (before native filesystem migration):** AMD64 has a reduced, genuine BusyBox 1.36.1 **ash** statically linked with upstream Newlib 4.6.0 and native Plan2001 POSIX adapters. An F5 supervisor can start ash with keyboard/VGA, a persistent ObjectSpace-backed Unix file view shared with MicroPython, redirection and forked pipes. The native userland also implements bounded fork/exec/wait, descriptor inheritance and asynchronous signals through capability-based kernel primitives. A separate three-applet BusyBox target and a legacy F5 builtin-shell fixture remain regression tests. The reduced native multicall contains the configured applets; this is not a full POSIX distribution. The required native alarm startup fix (kernel PR #64) is merged into kernel `main`.
 
 A separate [native upstream multicall profile](docs/BUSYBOX-MULTICALL.md) now builds 30 command names with generated executable aliases and a 434-name release inventory. It is an initial implementation of #17; the disabled-applet feasibility audit remains incomplete.
 
@@ -10,25 +10,19 @@ A separate [native upstream multicall profile](docs/BUSYBOX-MULTICALL.md) now bu
 
 Create a familiar Unix command-line environment using a statically linked, selectively configured BusyBox. Alpine Linux minimal base is the initial user-experience reference; OpenBSD base provides a secondary reference for Unix utility behavior. Neither Linux nor OpenBSD kernel ABI compatibility is required.
 
-Plan2001's ObjectSpace, capability permissions, GE/O storage, and region-based IPC remain native. Unix paths, file descriptors, and a working-directory view belong in userland.
+The [new native filesystem](../docs/OBJECT-STORAGE.md) replaces GE/O and persistent ObjectSpace file projections. Capabilities, runtime graphs, process primitives and region IPC remain native. Unix descriptors and POSIX adapters stay in userland where appropriate.
 
-## Architecture
+## Architecture target
 
 ```text
-static BusyBox ELF (applets + minimal libc + POSIX adapters)
-                        |
-       userspace paths / PVD / fd table
-                        |
-        Plan2001 native object ABI
-                        |
-     ObjectSpace / GE/O / capabilities
-                        |
-                 Plan2001 kernel
+BusyBox / MicroPython / native applications
+       native file operations or POSIX adapters
+       authorized filesystem directory/file Handles
+       native hierarchical OID=LBA filesystem
+       block device / NVMe
 ```
 
-Static linking means the necessary C runtime functions are included inside the executable. It does not eliminate the need for libc functionality.
-
-The familiar `/bin`, `/usr`, `/etc`, and `/tmp` directories are userland projections of ObjectSpace bindings, **not kernel directories**. Multiple bindings can refer to one BusyBox executable GE/O object; an applet launcher must preserve the requested `argv[0]`.
+Directories such as /bin and /usr are native filesystem directories, not a durable graph projection. Migrate the current loaders and adapters; retain applet argv[0] semantics. The inherited milestones and build tests below describe the starting baseline, not the new filesystem.
 
 ## Build and CI workspace
 

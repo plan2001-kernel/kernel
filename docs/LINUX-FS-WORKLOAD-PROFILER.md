@@ -3,7 +3,7 @@
 Mittauspäivä 2.12.2026. Tutkimuksen tarkoitus on selvittää, minkä kokoisten
 tiedostojen ja I/O-siirtojen optimointi hyödyttäisi NVMe-pohjaista
 LBA/OID-tallennusta. Linuxin työkuorma toimii empiirisenä lähtöaineistona
-GE/O:n suunnittelulle. Arkkitehtuuripäätökset edellyttävät edustavia
+uuden hierarkkisen OID=LBA-tiedostojärjestelmän suunnittelulle. Arkkitehtuuripäätökset edellyttävät edustavia
 pitkäaikaisia mittauksia.
 
 Aiemmissa neljässä staattisessa skannauksessa 55–66 % tiedostoista oli

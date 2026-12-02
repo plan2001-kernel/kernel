@@ -1,5 +1,7 @@
 # Native MicroPython boot REPL initialization
 
+> **Experiment branch, issue #84:** The implementation described below is the inherited GE/O-era baseline, not the new filesystem target. Its storage-dependent mechanisms must be removed or migrated as the native hierarchical filesystem is integrated. See [the new architecture](OBJECT-STORAGE.md). Historical reference: [baseline revision](https://github.com/plan2001-kernel/kernel/blob/c7935b85fb9bd26d5d029fdf5abced8ad060ec31/docs/MPY-REPL.md). Do not extend or deploy the legacy storage path on this branch.
+
 The manifest's MicroPython argument is one mode string. `args=-R` starts an
 independent kernel-console REPL without restoring a Python graph, running
 `init.run`, acquiring a keyboard device or automatically committing GE/O data.

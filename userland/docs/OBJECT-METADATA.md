@@ -1,5 +1,7 @@
 # Unix object metadata profile over raw-first GE/O values
 
+> **Experiment branch, issue #84:** The implementation described below is the inherited GE/O-era baseline, not the new filesystem target. Its storage-dependent mechanisms must be removed or migrated as the native hierarchical filesystem is integrated. See [the new architecture](../../docs/OBJECT-STORAGE.md). Historical reference: [baseline revision](https://github.com/plan2001-kernel/kernel/blob/c7935b85fb9bd26d5d029fdf5abced8ad060ec31/userland/docs/OBJECT-METADATA.md). Do not extend or deploy the legacy storage path on this branch.
+
 This document defines the **recommended** Unix-facing metadata profile for
 the portable object footer. The fixed binary envelope layout is specified
 by the kernel's [docs/OBJECT-TAIL.md](https://github.com/plan2001-kernel/kernel/blob/main/docs/OBJECT-TAIL.md)

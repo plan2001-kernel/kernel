@@ -6,7 +6,11 @@ versions and limits are defined by `runtime/abi/{sys,obj,objectspace,project}.h`
 and the kernel providers; this document distinguishes them from future goals.
 There is no fixed syscall count or historical ABI compatibility obligation.
 
-## ObjectSpace graph and capability target
+## Native filesystem interface target
+
+The new filesystem provider exposes authorized root/directory and file Handles, lookup/list/create/mkdir, offset read/write, truncate, rename/unlink and synchronization. Native hierarchical access is required; path syntax and POSIX wrappers can be chosen independently. The final ABI and operation numbers must follow the tested prototype; no legacy storage ABI compatibility is required. See [OBJECT-STORAGE.md](OBJECT-STORAGE.md). OID alone never grants access; stale Handles must not refer to reused LBAs.
+
+## ObjectSpace graph and capability target (runtime only)
 
 [ObjectSpace](OBJECTSPACE.md) is the current authority for target semantics.
 OwnerID is immutable identity/provenance, not a universal per-operation
@@ -43,22 +47,7 @@ are weak to avoid retaining cycles, so independent target Handles keep those
 spaces live. Unbind does not revoke an already resolved Handle.
 `ObjOpCapRevoke=57` implements derived-Handle subtree revocation.
 
-Persistent ObjectSpaces use the **durable project** provider:
-`OBJOPEN(ObjOpenProject=18)` with an authorized GE/O volume Handle and
-`OBJINVOKE(ObjOpProject=60)` with a typed `ObjProjectReq`. Each durable
-ObjectSpace has its own framed GE/O OID and transactional bindings; there is
-no `ObjOpSpaceSave` or `ObjOpenSpaceGraph` handler. The ordinary
-`ObjOpSpaceBind/Unbind/Resolve/Enumerate` operations also accept durable
-ObjectSpace Handles. See [durable project namespaces](PROJECT-NAMESPACES.md).
-Trusted boot interprets `plan9.ini obootgraph=<OID>` only as a selector, not
-authority. It restores that durable project on the authorized `obootvol`
-GE/O volume and installs a `VkindObjectSpace` Handle in the bootstrap process
-before user code runs. No selector means no automatic root; an invalid
-selector fails closed. This is boot-root Handle provisioning, **not** an
-installed mandatory `ExecutionContext` root.
-Existing Pgrp namespaces remain **legacy current behavior**, not architectural
-target invariants. OwnerID access gates have been replaced by capability
-admission and provider safety conditions.
+Persistent ObjectSpace and GE/O project APIs are inherited migration targets, not part of the new filesystem interface. Trusted boot will select an authorized native filesystem root rather than restore a durable graph. The old project operations and `obootgraph` selector must be removed once boot and userland migrate. Existing Pgrp namespace code is not an architectural requirement.
 
 The region-publication IPC with one RW writer, RO observers, WAIT/WAKE and
 release/acquire publication is retained. ObjectSpace may name regions, but
@@ -66,6 +55,8 @@ does not introduce any new kernel message queue, FIFO or network transport.
 Processes are independent contexts; launch ancestry never grants ownership.
 
 ## CURRENT IMPLEMENTATION
+
+**Inherited baseline:** the storage ABI, GE/O loaders and graph-based persistence described below are still present in the starting code. They are not normative for issue #84 and must be replaced, not extended. Unrelated capability/process/IPC behavior is retained.
 
 Immutable single-owner identity is implemented on AMD64. Every process has a
 trusted `OwnerID`; children created by fork/spawn inherit the caller's owner,

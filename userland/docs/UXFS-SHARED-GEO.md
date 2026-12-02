@@ -1,5 +1,7 @@
 # Shared GE/O-backed Unix file service over UXPIPE
 
+> **Experiment branch, issue #84:** The implementation described below is the inherited GE/O-era baseline, not the new filesystem target. Its storage-dependent mechanisms must be removed or migrated as the native hierarchical filesystem is integrated. See [the new architecture](../../docs/OBJECT-STORAGE.md). Historical reference: [baseline revision](https://github.com/plan2001-kernel/kernel/blob/c7935b85fb9bd26d5d029fdf5abced8ad060ec31/userland/docs/UXFS-SHARED-GEO.md). Do not extend or deploy the legacy storage path on this branch.
+
 > **Historical integration profile, not the current multicall filesystem.**
 > This document records the bounded `UxService`/UXPIPE RPC fixture. The
 > native BusyBox multicall profile uses persistent ObjectSpace project
