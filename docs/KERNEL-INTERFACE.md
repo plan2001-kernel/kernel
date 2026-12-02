@@ -24,7 +24,7 @@ label, kernel pointer or storage SpaceID can grant authority on its own.
 BindingIDs. Duplicate names and nested spaces are supported, without
 path parsing. The current object ABI is **version 3** (`OBJ_ABI_VERSION`);
 ABI 2 is obsolete. The volatile graph records are in
-`runtime/abi/objectspace.h`, and durable project requests are in
+`runtime/abi/objectspace.h`, and inherited durable project requests (to be removed) are in
 `runtime/abi/project.h`.
 
 The capability-lineage layer derives attenuated Handles with at most 128
@@ -35,7 +35,7 @@ ObjectSpace binding preserves its own derived grant lineage; revoked
 bindings report `ObjSpaceFlagRevoked` and cannot mint fresh Handles.
 Generic subtree revocation is independent of provider `ObjOpRevoke`
 and binding removal. Cross-owner reads, writes, mapping and control are
-authorized by explicit grants. The GE/O Ohand enforces object/Space scope
+authorized by explicit grants. In the inherited baseline, the GE/O Ohand enforces object/Space scope
 and independent revocation state; owner records are integrity-checked,
 not used to authorize requests.
 

@@ -1,5 +1,7 @@
 # OwnerID recovery/corruption tests
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 `run-ownerid-recovery.sh` uses disposable O images and QEMU.  It never runs
 on a physical disk.
 

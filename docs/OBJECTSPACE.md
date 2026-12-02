@@ -35,6 +35,8 @@ user space. Runtime graph views may represent projects, containers or modules. N
 
 ## Authorization
 
+The authority rules below remain applicable; GE/O-specific examples refer to inherited providers only and must migrate to native filesystem Handles.
+
 ```
 allowed = valid_capability && required_rights_subset &&
           !revoked && provider_safety_conditions
@@ -76,6 +78,8 @@ already resolved Handles. ObjectSpace-to-ObjectSpace edges remain weak for
 object lifetime, but their *capability lineage* is pinned.
 
 ## Implemented runtime v1
+
+The following implementation description is inherited baseline evidence. Any durable project or boot-graph behavior is superseded by the new filesystem target.
 
 Native kind: `VkindObjectSpace=19`. Create with
 `OBJCREATE(ObjKindObjectSpace=5)`. Existing object syscall family is

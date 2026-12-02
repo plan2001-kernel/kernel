@@ -1,5 +1,7 @@
 # Newlib Unix process projection
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 The AMD64 adapter in `ports/newlib/full/process.c` implements bounded Unix
 process identities, fork/exec/wait, descriptor inheritance and signals over
 the native capability ABI. It does not add a kernel Unix process tree or

@@ -1,5 +1,7 @@
 # Linux GE/O tools
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 These commands inspect a Plan2001 GE/O volume using the sibling `kernel`
 checkout's native `tools/oinspect.py`. `rebuild` additionally needs its built
 `build/format-o/format-o` formatter. Python 3 and Linux coreutils are required.

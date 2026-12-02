@@ -1,5 +1,7 @@
 # Experimental MicroPython set algebra
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 This prototype tests **set membership instead of pathname traversal** on the
 unchanged Plan2001 GE/O v2 object store. It lives only on
 `experiment/set-theory-mpy`. No kernel ABI, ObjectSpace graph provider,

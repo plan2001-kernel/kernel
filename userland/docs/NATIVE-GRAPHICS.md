@@ -1,5 +1,7 @@
 # Native boot graphics and Nuklear
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 The graphical image starts `guiF6` directly from the kernel boot manifest,
 parallel to the other independent boot processes. Its executable is the
 GE/O object `0x4f4558454300000c`. F6 has no Unix supervisor or shell. The GUI

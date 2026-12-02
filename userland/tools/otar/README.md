@@ -1,5 +1,7 @@
 # Offline tar transfer to GE/O
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 `otar` imports and exports Unix files in an existing GE/O v2 partition or
 bare-volume image. It opens the existing store; it never formats it or copies a
 whole disk image. Stop Plan2001 (including any VM using the volume) first.

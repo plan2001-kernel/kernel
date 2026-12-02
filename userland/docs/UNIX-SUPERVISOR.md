@@ -1,5 +1,7 @@
 # Trusted Unix supervisor and F5 capability delegation
 
+> **Issue #84:** Storage-specific details below are inherited GE/O-era implementation or experiment evidence, not the target. See [native hierarchical LBA/OID storage](../../docs/OBJECT-STORAGE.md). Migrate retained functionality to native files and remove superseded storage-specific tools and fixtures as replacements land.
+
 > **Supervisor contract and historical F5 fixture.** This document focuses
 > on capability-safe console delegation, not the child program's complete
 > Unix feature set. The original F5 child was a builtin evaluator; the

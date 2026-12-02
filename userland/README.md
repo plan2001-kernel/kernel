@@ -58,7 +58,7 @@ The native diagnostic workflow links the upstream BusyBox `true.c` applet agains
 - [Shared GE/O UXFS service over capability-only UXPIPE RPC](docs/UXFS-SHARED-GEO.md)
 - [Development instructions](AGENTS.md)
 
-The authoritative native definitions are in the [kernel ObjectSpace architecture](https://github.com/plan2001-kernel/kernel/blob/main/docs/OBJECTSPACE.md) and [kernel interface](https://github.com/plan2001-kernel/kernel/blob/main/docs/KERNEL-INTERFACE.md).
+The authoritative native definitions are in the [kernel ObjectSpace architecture](../docs/OBJECTSPACE.md) and [kernel interface](../docs/KERNEL-INTERFACE.md).
 
 ## Licensing
 
