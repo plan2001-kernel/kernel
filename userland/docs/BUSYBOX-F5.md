@@ -1,5 +1,7 @@
 # Native BusyBox F5 console adapter
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Early native F5 regression fixture.** This tests console transport,
 > an upstream `echo_main` and the historical builtin shell, **not** the
 > separately implemented upstream ash or 30-name multicall ELF. Its scope

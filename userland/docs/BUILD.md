@@ -1,5 +1,7 @@
 # Live-kernel build and test workspace
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 This document describes the **source-fetching and host-control workflow**, not the entire native port. The separate [native multicall workflow](BUSYBOX-MULTICALL.md) builds 30 upstream BusyBox command names on Plan2001; full POSIX and full BusyBox support are still incomplete. The host-control workflow produces a **statically linked Linux-host reference BusyBox**. A separate [libc ABI audit](libc-audit.md) builds the native libc archive and links the upstream BusyBox `true.c` applet as a diagnostic, without claiming a multicall port.
 
 ## Source layout and revisions

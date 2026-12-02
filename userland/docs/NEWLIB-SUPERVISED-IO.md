@@ -1,5 +1,7 @@
 # Newlib stdin/stdout/stderr over trusted Unix supervisor UXPIPE
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Scope: supervised stdio integration fixture.** This documents the
 > six-region console handoff and its native QEMU test, not a complete Unix
 > shell or project filesystem. Genuine ash and persistent ObjectSpace

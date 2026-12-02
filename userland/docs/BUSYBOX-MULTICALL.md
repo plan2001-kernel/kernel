@@ -1,5 +1,7 @@
 # Native upstream BusyBox multicall: initial profile
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 This is the first implementation slice of [userland #17](https://github.com/plan2001-kernel/userland/issues/17).
 It introduces a genuine upstream dispatcher, an immutable virtual executable
 projection and reproducible full-release name inventory. **It does not complete

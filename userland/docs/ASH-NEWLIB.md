@@ -1,5 +1,7 @@
 # BusyBox ash / Newlib POSIX compatibility on Plan2001
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 This document distinguishes a reproducible **upstream ash source compilation**
 from a functional Unix shell. Compilation alone is not runtime acceptance:
 standalone genuine ash and the separate 30-name BusyBox multicall now have

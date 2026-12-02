@@ -8,7 +8,7 @@ The reference is the familiar *user experience* of Alpine Linux minimal base wit
 | --- | --- | --- |
 | P0 | BusyBox static compile/link dependency audit on Debian | target headers, compiler, C runtime inventory |
 | P1 | Small static `true`, `false`, `echo` applets in Plan2001 QEMU | startup, argv, exit, memory and console |
-| P2 | `pwd`, `cd`, `ls`, `cat`, `cp`, `mv`, `rm`, `mkdir` | PVD, paths, GE/O object data and metadata |
+| P2 | `pwd`, `cd`, `ls`, `cat`, `cp`, `mv`, `rm`, `mkdir` | native hierarchical file/directory operations and POSIX path adapters |
 | P3 | Basic `sh` and command launching | arguments, environments, delegated descriptors and processes |
 | P4 | Redirection, pipelines, waits and simple signals | userspace stream protocol over native regions |
 | P5 | More BusyBox applets and development tools | demand-driven POSIX support |
@@ -20,8 +20,8 @@ The reference is the familiar *user experience* of Alpine Linux minimal base wit
 | `open`, `openat` | resolve PVD path and verify Handle rights; allocate local descriptor |
 | `read`, `write`, `close` | descriptor-based authorized backend operations |
 | `lseek` | per-open-description position for seekable content |
-| `stat`, `fstat`, `lstat` | synthesize metadata from authorized ObjectSpace/GE/O objects |
-| `opendir`, `readdir` | paginate bindings with consistent ObjectSpace epoch |
+| `stat`, `fstat`, `lstat` | map metadata from authorized native filesystem objects |
+| `opendir`, `readdir` | enumerate native directory entries with defined consistency semantics |
 | `chdir`, `getcwd` | move/report process-local PVD view |
 | `mkdir`, `rmdir` | projected space creation/removal with explicit lifetime checks |
 | `unlink`, `rename`, `link` | binding operations with specified atomicity |

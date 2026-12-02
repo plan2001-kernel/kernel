@@ -1,5 +1,7 @@
 # Experimental AMD64 ash hardware boot
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 This builds a disposable GPT disk image with an EFI system partition and GE/O
 partition. A trusted F5 supervisor starts genuine BusyBox 1.36.1 ash linked
 statically to Newlib and the Plan2001 userspace adapters. The builder writes

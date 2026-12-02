@@ -1,5 +1,7 @@
 # Unix stages 4–7: capability-aware file projection and stream boundary
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Historical milestone report.** Stage-5 compiler failures, 64-node UXFS
 > limits and missing fork/exec/ash statements in this document apply to the
 > original stages 4–7, not today's `main`. The current code includes Newlib

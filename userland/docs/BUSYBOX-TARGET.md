@@ -1,5 +1,7 @@
 # Native BusyBox target subset and QEMU smoke
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Initial three-applet regression profile.** This is the original
 > `true`/`false`/`echo` native-target test, retained alongside newer upstream
 > ash and 30-name multicall builds. Its missing-feature statements apply

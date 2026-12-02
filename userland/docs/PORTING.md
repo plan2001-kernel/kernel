@@ -50,7 +50,7 @@ Use minimal C runtime functions and explicit, auditable Plan2001 POSIX adapters.
 
 ## Stage C: execute on Plan2001 QEMU
 
-Create an authorized executable object, provide the necessary capabilities, boot the real Plan2001 kernel, and verify stdout, exit status, `argv[0]` multicall selection, and eventually GE/O-backed file operations. A Debian host execution is not a kernel execution test.
+Create an authorized executable object, provide the necessary capabilities, boot the real Plan2001 kernel, and verify stdout, exit status, `argv[0]` multicall selection, and native hierarchical filesystem operations after migration. A Debian host execution is not a kernel execution test.
 
 ## Acceptance evidence
 

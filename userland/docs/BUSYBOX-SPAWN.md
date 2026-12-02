@@ -1,5 +1,7 @@
 # Launch native BusyBox as a MicroPython child process
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Three-applet child-process regression.** This MicroPython launch test
 > deliberately does not exercise the later Newlib/ash/multicall environment.
 > Statements about missing pipes or broader POSIX adapters below apply

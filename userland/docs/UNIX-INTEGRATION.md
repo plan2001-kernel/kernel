@@ -1,5 +1,7 @@
 # Integrated Plan2001 Unix userland: Newlib, GE/O and UXPIPE
 
+> **Issue #84 storage migration:** GE/O, persistent ObjectSpace and UXFS storage details below describe the inherited baseline, not the new target. See [native hierarchical filesystem](../../docs/OBJECT-STORAGE.md). Migrate storage-dependent steps and remove replaced code; do not extend or deploy the legacy backend on this branch.
+
 > **Historical integration-branch report.** The statements below about
 > missing fork/exec/wait, signals, upstream ash and concurrent pipelines
 > describe this earlier milestone, **not current `main`**. Current code and
